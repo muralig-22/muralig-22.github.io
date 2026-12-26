@@ -1037,3 +1037,27 @@ section[id]{scroll-margin-top:72px}
 .reveal.in{opacity:1;translate:none}
 @media(max-width:920px){.process-grid{grid-template-columns:minmax(0,1fr)}}
 @media print{.reveal{opacity:1;translate:none}}
+
+/* Theme switch and moving background */
+#bg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.theme-btn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex:none;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer}
+.theme-btn svg{width:19px;height:19px;transition:rotate .4s var(--ease)}
+:root[data-theme=dark] .theme-btn svg{rotate:180deg}
+body,.nav,.skill-card,.project,.timeline-item,.contact-row{transition-property:background-color,color,border-color,transform,box-shadow,opacity,translate;transition-duration:.35s}
+.scope canvas{background-color:#102027}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d171b;--surface:#132127;--ink:#e8f0f2;--ink-soft:#a9bac0;--ink-faint:#7d9097;--line:#243840;--line-strong:#35505a;--accent:#2aa7ab;--accent-ink:#7fd6d6;--accent-tint:#143538;--accent-tint-strong:#1f4d51;--nav-bg:rgba(13,23,27,.86)}
+[data-theme=dark] body::before{background-image:radial-gradient(circle,rgba(232,240,242,.06) 1px,transparent 1px)}
+[data-theme=dark] section:nth-of-type(even),[data-theme=dark] .site-footer{background:rgba(255,255,255,.018)}
+[data-theme=dark] .nav{box-shadow:none;border-color:var(--line)}
+[data-theme=dark] :is(.project,.timeline-item,.edu-card,.contact-row,.journey,.case,.hero-eyebrow,.btn-secondary){background:var(--surface)}
+[data-theme=dark] :is(.stat,.skill-card,.more-card,.ach-card):hover{background:#172a31}
+[data-theme=dark] .pipeline{background:var(--surface);border-color:var(--line)}
+[data-theme=dark] .tag{background:var(--bg);border-color:var(--line-strong)}
+[data-theme=dark] .btn-primary{background:var(--accent);color:#06181a}
+[data-theme=dark] .resume-band{background:linear-gradient(135deg,#112a31,#16363d);color:var(--ink)}
+[data-theme=dark] .resume-band :is(h2,.btn-secondary){color:var(--ink)}
+[data-theme=dark] .resume-band p{color:var(--ink-soft)}
+[data-theme=dark] .scope{border-color:var(--line-strong)}
+[data-theme=dark] .scope-keys button{border-color:var(--ink-faint);box-shadow:0 3px 0 var(--ink-faint)}
+[data-theme=dark] .scope-keys button[aria-pressed=true]{box-shadow:none;color:#06181a}
+@media(max-width:720px){:root[data-theme=dark] .nav-links{background:rgba(13,23,27,.98)}.theme-btn{margin-left:auto;margin-right:.5rem}}
