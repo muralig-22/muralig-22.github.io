@@ -1014,3 +1014,26 @@ section[id]{scroll-margin-top:72px}
 }
 @media(max-width:720px){.hero h1{font-size:clamp(2.4rem,10vw,3.4rem)}}
 @media(max-width:520px){.hero-meta{grid-template-columns:1fr}.hero-meta div{width:auto}}
+
+/* Type, hand-made details and motion */
+:root{--font-display:'Bricolage Grotesque','Segoe UI',sans-serif;--font-body:'IBM Plex Sans','Segoe UI',sans-serif}
+.hero h1{letter-spacing:-.03em}
+.section-head h2{letter-spacing:-.025em}
+.hero h1 em{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8C60 3 130 10 190 6s80-1 107-3' fill='none' stroke='%230b7a7f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") left bottom/100% .2em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-bottom:.08em}
+.scope{margin:0;padding:14px;background:var(--surface);border:1.5px solid var(--ink);border-radius:18px 14px 20px 12px;box-shadow:8px 9px 0 var(--accent-tint-strong);transform:rotate(.6deg)}
+.scope canvas{display:block;width:100%;height:240px;border-radius:10px;background-color:var(--ink);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:30px 30px}
+.scope-keys{display:flex;gap:.5rem;margin-top:.8rem;flex-wrap:wrap}
+.scope-keys button{font:600 .85rem var(--font-body);color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:8px;padding:.45rem .9rem;box-shadow:0 3px 0 var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.scope-keys button[aria-pressed=true]{background:var(--accent);color:#fff;transform:translateY(3px);box-shadow:none}
+.scope figcaption,.process-grid .lede{font:600 1.35rem/1.3 Caveat,cursive;color:var(--accent-ink)}
+.scope figcaption{margin-top:.6rem}
+.project::before{display:none}
+.project:nth-of-type(odd) .project-badge{transform:rotate(-1.5deg)}
+.project:hover{transform:none}
+.process-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,5rem);align-items:center}
+.process-grid .section-head{margin:0}
+.reveal{opacity:0;translate:0 22px}
+.reveal,.reveal.in{transition:opacity .7s var(--ease),translate .7s var(--ease),transform .25s var(--ease),box-shadow .25s var(--ease)}
+.reveal.in{opacity:1;translate:none}
+@media(max-width:920px){.process-grid{grid-template-columns:minmax(0,1fr)}}
+@media print{.reveal{opacity:1;translate:none}}
