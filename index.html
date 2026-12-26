@@ -1,560 +1,1016 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Murali G — Embedded Systems Engineer</title>
-<meta name="description" content="Murali G is an embedded systems engineer building firmware and signal-acquisition pipelines for biomedical and IoT hardware — STM32, ESP32, ARM Cortex-M, real-time sensor processing.">
-<meta name="author" content="Murali G">
+/* ==========================================================================
+   Murali G — Portfolio
+   Design tokens
+   ========================================================================== */
 
-<meta property="og:type" content="website">
-<meta property="og:title" content="Murali G — Embedded Systems Engineer">
-<meta property="og:description" content="Embedded systems engineer building firmware and signal-acquisition pipelines for biomedical and IoT hardware.">
-<meta property="og:image" content="assets/images/og-card.png">
-<meta name="twitter:card" content="summary_large_image">
+:root {
+  /* Color */
+  --bg: #F7F5EF;
+  --surface: #FFFFFF;
+  --ink: #16191C;
+  --ink-soft: #5B6470;
+  --ink-faint: #8B8F92;
+  --line: #DEDACD;
+  --line-strong: #C8C3B3;
+  --accent: #1E6E73;
+  --accent-ink: #0F4448;
+  --accent-tint: #E4EFEE;
+  --accent-tint-strong: #CFE4E3;
 
-<link rel="icon" href="favicon/favicon1.svg" type="image/svg+xml">
+  /* Type */
+  --font-display: 'Manrope', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  /* Scale */
+  --step--1: clamp(0.86rem, 0.82rem + 0.1vw, 0.92rem);
+  --step-0: clamp(1rem, 0.96rem + 0.15vw, 1.06rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.4vw, 1.35rem);
+  --step-2: clamp(1.5rem, 1.3rem + 0.8vw, 1.85rem);
+  --step-3: clamp(2rem, 1.6rem + 1.6vw, 2.7rem);
+  --step-4: clamp(2.6rem, 2rem + 2.6vw, 3.8rem);
 
-<link rel="stylesheet" href="styles.css">
+  /* Layout */
+  --content-w: 1120px;
+  --measure: 62ch;
+  --radius-s: 3px;
+  --radius-m: 6px;
+  --gap: 1.5rem;
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Murali G",
-  "jobTitle": "Embedded Systems Engineer",
-  "email": "mailto:muraliganesan22@gmail.com",
-  "url": "https://muraliganesan.dev",
-  "sameAs": [
-    "https://www.linkedin.com/in/murali-g-g22",
-    "https://github.com/muralig-22"
-  ],
-  "alumniOf": {
-    "@type": "College",
-    "name": "Bannari Amman Institute of Technology"
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  /* Intentionally not auto-switching to a dark theme: this design's
+     contrast and accent were tuned for the warm paper background. */
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }
-</script>
-</head>
-<body>
 
-<a href="#main" class="skip-link">Skip to content</a>
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
 
-<header class="nav">
-  <div class="container">
-    <a href="#top" class="nav-name">Murali G<span>.</span></a>
-    <nav aria-label="Primary">
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#achievements">Achievements</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li class="nav-cta-mobile"><a href="assets/resume/Murali_G_Resume.pdf" class="btn btn-primary btn-small" download>Resume</a></li>
-      </ul>
-    </nav>
-    <div class="nav-cta desktop-only">
-      <a href="assets/resume/Murali_G_Resume.pdf" class="btn btn-secondary btn-small" download>Resume</a>
-    </div>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
-  </div>
-</header>
+/* Faint dot-grid texture, like graph/schematic paper — very low opacity */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(22, 25, 28, 0.055) 1px, transparent 1px);
+  background-size: 26px 26px;
+  pointer-events: none;
+  z-index: 0;
+}
 
-<main id="main">
+img { max-width: 100%; display: block; }
 
-  <!-- ============================= HERO ============================= -->
-  <section class="hero" id="top">
-    <div class="container hero-grid">
-      <div>
-        <p class="hero-eyebrow"><span class="dot"></span> </p>
-        <h1>Embedded systems built from <em>hardware to firmware</em>.</h1>
-        <p class="hero-sub">I build the firmware and sensor pipelines that turn raw ECG, PPG, motion and vibration signals into something a system can act on — on STM32 and ESP32 hardware, from ADC to UART to dashboard.</p>
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">View my work</a>
-          <a href="assets/resume/Murali_G_Resume.pdf" class="btn btn-secondary" download>Download resume</a>
-        </div>
-        <div class="hero-meta">
-          <div><strong>2022–26</strong>Bachelor of Engineering (Honours) in Biomedical Engineering</div>
-          <div><strong>8+</strong>Hardware &amp; Firmware builds</div>
-          <div><strong>Chennai</strong>India</div>
-        </div>
-      </div>
+a { color: inherit; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+p { margin: 0; }
+
+.container {
+  max-width: var(--content-w);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+  position: relative;
+  z-index: 1;
+}
+
+section {
+  padding: clamp(3.5rem, 8vw, 6.5rem) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+section:last-of-type { border-bottom: none; }
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 40rem;
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+}
+
+.section-head .index {
+  font-family: var(--font-display);
+  font-size: var(--step--1);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.section-head h2 {
+  font-size: var(--step-3);
+}
+
+.section-head .lede {
+  color: var(--ink-soft);
+  font-size: var(--step-0);
+  max-width: 34rem;
+}
+
+/* ==========================================================================
+   Skip link / accessibility
+   ========================================================================== */
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 0.6rem 1rem;
+  z-index: 100;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(247, 245, 239, 0.86);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+
+.nav-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-name span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.9rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+  font-weight: 500;
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.15s var(--ease);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s var(--ease);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--ink);
+}
+.nav-links a.active::after,
+.nav-links a:hover::after {
+  transform: scaleX(1);
+}
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.nav-cta-mobile { display: none; }
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.4rem;
+}
+.nav-toggle svg { width: 24px; height: 24px; }
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--step--1);
+  padding: 0.7rem 1.25rem;
+  border-radius: var(--radius-s);
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease), border-color 0.15s var(--ease), transform 0.1s var(--ease);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--bg);
+}
+.btn-primary:hover { background: var(--accent-ink); transform: translateY(-1px); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.btn-secondary:hover { border-color: var(--ink); background: var(--surface); }
+
+.btn-small {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.82rem;
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+
+.hero {
+  padding-top: clamp(3rem, 8vw, 6rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--accent-ink);
+  font-size: var(--step--1);
+  font-weight: 600;
+  margin-bottom: 1.1rem;
+}
+
+.hero-eyebrow .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3D9A65;
+  box-shadow: 0 0 0 3px rgba(61, 154, 101, 0.18);
+}
+
+.hero h1 {
+  font-size: var(--step-4);
+  max-width: 20ch;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.hero-sub {
+  margin-top: 1.4rem;
+  color: var(--ink-soft);
+  font-size: var(--step-1);
+  max-width: 40ch;
+  line-height: 1.5;
+}
+
+.hero-actions {
+  margin-top: 2.2rem;
+  display: flex;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.hero-meta {
+  margin-top: 2.4rem;
+  display: flex;
+  gap: 1.8rem;
+  flex-wrap: wrap;
+}
+
+.hero-meta div {
+  font-size: var(--step--1);
+  color: var(--ink-faint);
+}
+.hero-meta strong {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 700;
+}
+
+.hero-visual {
+  position: relative;
+}
+
+/* ==========================================================================
+   About
+   ========================================================================== */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.about-copy p + p { margin-top: 1.1rem; }
+.about-copy { color: var(--ink-soft); max-width: var(--measure); }
+.about-copy strong { color: var(--ink); }
+
+.stat-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+
+.stat {
+  background: var(--surface);
+  padding: 1.3rem 1.4rem;
+}
+
+.stat .n {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 800;
+  color: var(--accent-ink);
+  display: block;
+}
+
+.stat .l {
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  margin-top: 0.2rem;
+}
+
+/* ==========================================================================
+   Skills
+   ========================================================================== */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.skill-card {
+  background: var(--surface);
+  padding: 1.6rem;
+}
+
+.skill-card h3 {
+  font-size: var(--step-0);
+  margin-bottom: 0.9rem;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  font-size: 0.8rem;
+  padding: 0.32rem 0.65rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  color: var(--ink-soft);
+  background: var(--bg);
+}
+
+/* ==========================================================================
+   Projects
+   ========================================================================== */
+
+.project {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(2rem, 4vw, 2.6rem) 0;
+  border-top: 1px solid var(--line);
+}
+.project:first-of-type { border-top: none; padding-top: 0; }
+
+.project-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.project-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent-ink);
+  background: var(--accent-tint);
+  border-radius: var(--radius-s);
+  padding: 0.25rem 0.6rem;
+  width: fit-content;
+}
+
+.project h3 {
+  font-size: var(--step-2);
+}
+
+.project-year {
+  color: var(--ink-faint);
+  font-size: var(--step--1);
+}
+
+.project-links {
+  display: flex;
+  gap: 0.7rem;
+  margin-top: 0.4rem;
+}
+
+.project-links a {
+  text-decoration: none;
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--accent-ink);
+  border-bottom: 1px solid var(--accent-tint-strong);
+  padding-bottom: 1px;
+  transition: border-color 0.15s var(--ease);
+}
+.project-links a:hover { border-color: var(--accent); }
+
+.case {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.case-row {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 1rem;
+}
+
+.case-row .k {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-faint);
+  padding-top: 0.15rem;
+}
+
+.case-row .v {
+  color: var(--ink-soft);
+}
+
+.stack-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.2rem;
+}
+
+/* Secondary / "also built" grid */
+
+.more-grid {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.more-card {
+  background: var(--surface);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.more-card h4 {
+  font-size: var(--step-0);
+}
+
+.more-card p {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.more-card a {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+  text-decoration: none;
+  margin-top: auto;
+}
+.more-card a:hover { text-decoration: underline; }
+
+.more-label {
+  font-size: var(--step--1);
+  font-weight: 700;
+  color: var(--ink-faint);
+  margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   Journey diagram
+   ========================================================================== */
+
+.journey {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.journey-node {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  padding: 0.9rem 1.2rem;
+  font-weight: 600;
+  font-size: var(--step--1);
+  text-align: center;
+}
+
+.journey-arrow {
+  color: var(--ink-faint);
+  padding: 0 0.6rem;
+  font-size: 1rem;
+}
+
+.journey-note {
+  margin-top: 1.4rem;
+  color: var(--ink-soft);
+  max-width: var(--measure);
+}
+
+/* ==========================================================================
+   Experience
+   ========================================================================== */
+
+.timeline {
+  border-left: 2px solid var(--line);
+  padding-left: clamp(1.2rem, 3vw, 2rem);
+  display: grid;
+  gap: 2.4rem;
+}
+
+.timeline-item { position: relative; }
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * (clamp(1.2rem, 3vw, 2rem) + 5px));
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--line);
+}
+
+.timeline-head {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.timeline-head h3 { font-size: var(--step-1); }
+
+.timeline-org {
+  color: var(--accent-ink);
+  font-weight: 600;
+  font-size: var(--step--1);
+}
+
+.timeline-date {
+  color: var(--ink-faint);
+  font-size: var(--step--1);
+  white-space: nowrap;
+}
+
+.timeline ul {
+  margin: 0.7rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--ink-soft);
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   Achievements
+   ========================================================================== */
+
+.ach-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.ach-card {
+  background: var(--surface);
+  padding: 1.6rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.ach-icon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-s);
+  background: var(--accent-tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-ink);
+}
+.ach-icon svg { width: 20px; height: 20px; }
+
+.ach-card h3 { font-size: var(--step-0); }
+.ach-card .org { color: var(--accent-ink); font-size: 0.85rem; font-weight: 600; margin-top: 0.15rem; }
+.ach-card p { color: var(--ink-soft); font-size: 0.9rem; margin-top: 0.4rem; }
+
+.cert-row {
+  margin-top: 1.6rem;
+  display: flex;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.cert-pill {
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  background: var(--surface);
+}
+.cert-pill strong { color: var(--ink); font-weight: 600; }
+
+/* ==========================================================================
+   Education
+   ========================================================================== */
+
+.edu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.edu-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  padding: 1.6rem;
+  background: var(--surface);
+}
+.edu-card .degree { font-size: var(--step-1); font-family: var(--font-display); font-weight: 700; }
+.edu-card .school { color: var(--accent-ink); font-weight: 600; margin-top: 0.3rem; }
+.edu-card .when { color: var(--ink-faint); font-size: 0.85rem; margin-top: 0.2rem; }
+.edu-card .score { color: var(--ink-soft); margin-top: 0.8rem; font-size: 0.9rem; }
+
+/* ==========================================================================
+   Resume CTA band
+   ========================================================================== */
+
+.resume-band {
+  background: var(--ink);
+  color: var(--bg);
+  border-bottom: none;
+}
+.resume-band .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+}
+.resume-band h2 {
+  font-size: var(--step-2);
+  color: var(--bg);
+  max-width: 26ch;
+}
+.resume-band p {
+  color: rgba(247, 245, 239, 0.65);
+  margin-top: 0.5rem;
+  max-width: 30ch;
+}
+.resume-band .actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+.resume-band .btn-primary { background: var(--accent); color: var(--bg); }
+.resume-band .btn-primary:hover { background: #257C81; }
+.resume-band .btn-secondary { border-color: rgba(247,245,239,0.3); color: var(--bg); }
+.resume-band .btn-secondary:hover { border-color: var(--bg); background: rgba(247,245,239,0.08); }
+
+/* ==========================================================================
+   Contact
+   ========================================================================== */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.contact-copy h2 { font-size: var(--step-3); max-width: 16ch; }
+.contact-copy p { margin-top: 1rem; color: var(--ink-soft); max-width: var(--measure); }
+
+.contact-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  padding: 1rem 1.2rem;
+  background: var(--surface);
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.15s var(--ease);
+}
+.contact-row:hover { border-color: var(--accent); }
+.contact-row .label { font-size: 0.78rem; color: var(--ink-faint); font-weight: 600; }
+.contact-row .value { font-family: var(--font-display); font-weight: 700; margin-top: 0.1rem; }
+.contact-row svg { width: 18px; height: 18px; color: var(--ink-faint); }
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+  padding: clamp(2rem, 4vw, 3rem) 0;
+}
+.site-footer .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-brand { display: flex; flex-direction: column; gap: 0.15rem; }
+.footer-brand .name { font-family: var(--font-display); font-weight: 800; }
+.footer-brand .role { color: var(--ink-faint); font-size: 0.85rem; }
+
+.footer-links {
+  display: flex;
+  gap: 1.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.footer-links a { text-decoration: none; color: var(--ink-soft); font-size: 0.88rem; }
+.footer-links a:hover { color: var(--ink); }
+
+.footer-copy { color: var(--ink-faint); font-size: 0.82rem; }
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 920px) {
+  .hero-grid,
+  .about-grid,
+  .contact-grid { grid-template-columns: 1fr; }
+
+  .hero-visual { order: -1; }
+
+  .skills-grid,
+  .more-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .ach-grid,
+  .edu-grid { grid-template-columns: 1fr; }
+
+  .project { grid-template-columns: 1fr; }
+
+  .case-row { grid-template-columns: 5.2rem 1fr; }
+}
+
+@media (max-width: 720px) {
+  .nav-links { 
+    position: fixed;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.2rem clamp(1.25rem, 4vw, 3rem) 1.6rem;
+    gap: 1rem;
+    transform: translateY(-8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.18s var(--ease), opacity 0.18s var(--ease);
+  }
+  .nav-links.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .nav-cta.desktop-only { display: none; }
+  .nav-cta-mobile { display: block; margin-top: 0.4rem; }
+  .nav-toggle { display: inline-flex; }
+
+  .stat-list,
+  .skills-grid,
+  .more-grid,
+  .ach-grid { grid-template-columns: 1fr; }
+
+  .resume-band .container { flex-direction: column; text-align: center; align-items: center; }
+  .resume-band h2, .resume-band p { max-width: none; }
+
+  .journey { flex-direction: column; align-items: flex-start; }
+  .journey-arrow { transform: rotate(90deg); padding: 0.2rem 0; }
+}
+
+/* UI / UX POLISH — visual layer only. Content and structure remain unchanged. */
+:root {
+  --bg:#f4f7f8; --surface:#fff; --ink:#102027; --ink-soft:#52636b; --ink-faint:#839198;
+  --line:#dbe4e7; --line-strong:#c5d1d5; --accent:#0b7a7f; --accent-ink:#07565b;
+  --accent-tint:#e4f4f3; --accent-tint-strong:#c6e5e3; --nav-bg:rgba(244,247,248,.84);
+  --shadow-sm:0 4px 16px rgba(16,32,39,.06); --shadow-md:0 14px 40px rgba(16,32,39,.09);
+  --shadow-lg:0 24px 70px rgba(16,32,39,.12); --radius-s:7px; --radius-m:14px; --radius-l:22px;
+}
+body{background:radial-gradient(circle at 86% 4%,rgba(11,122,127,.075),transparent 27rem),radial-gradient(circle at 8% 35%,rgba(11,122,127,.035),transparent 24rem),var(--bg)}
+body::before{background-image:radial-gradient(circle,rgba(16,32,39,.045) 1px,transparent 1px);background-size:28px 28px;opacity:.7}
+.container{max-width:1180px}
+section{padding:clamp(4.5rem,8vw,7.5rem) 0;border-bottom:1px solid rgba(197,209,213,.75)}
+section:nth-of-type(even){background:rgba(255,255,255,.34)}
+.nav{background:var(--nav-bg);border-bottom:1px solid rgba(197,209,213,.72);box-shadow:0 1px 0 rgba(255,255,255,.65);backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%)}
+.nav .container{height:72px}.nav-name{font-size:1.08rem;letter-spacing:-.025em}.nav-links{gap:.35rem}
+.nav-links a{border-radius:999px;padding:.55rem .78rem;color:var(--ink-soft);transition:color .18s var(--ease),background .18s var(--ease),transform .18s var(--ease)}
+.nav-links a::after{display:none}.nav-links a:hover,.nav-links a.active{color:var(--accent-ink);background:var(--accent-tint);transform:translateY(-1px)}
+.btn{min-height:44px;padding:.72rem 1.15rem;border-radius:10px;box-shadow:0 1px 0 rgba(255,255,255,.15) inset;transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .18s var(--ease),border-color .18s var(--ease)}
+.btn-primary{background:linear-gradient(135deg,#102027,#18353b);box-shadow:0 7px 20px rgba(16,32,39,.16)}
+.btn-primary:hover{background:linear-gradient(135deg,var(--accent-ink),var(--accent));transform:translateY(-2px);box-shadow:0 10px 26px rgba(7,86,91,.18)}
+.btn-secondary{background:rgba(255,255,255,.62);border-color:var(--line-strong)}.btn-secondary:hover{border-color:var(--accent);background:var(--surface);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.hero{position:relative;padding-top:clamp(4.2rem,9vw,7.5rem);padding-bottom:clamp(4.5rem,8vw,7rem);overflow:hidden}
+.hero::before{content:'';position:absolute;width:520px;height:520px;right:-210px;top:-190px;border-radius:50%;background:radial-gradient(circle,rgba(11,122,127,.12),transparent 68%);pointer-events:none}
+.hero-grid{position:relative;z-index:1;gap:clamp(3rem,6vw,6rem)}
+.hero-eyebrow{padding:.38rem .72rem;margin-bottom:1.35rem;border:1px solid var(--accent-tint-strong);border-radius:999px;background:rgba(228,244,243,.7);width:fit-content}
+.hero h1{max-width:17ch;font-size:clamp(3.2rem,5.8vw,5.7rem);letter-spacing:-.055em;line-height:.98}.hero-sub{margin-top:1.65rem;max-width:46ch;font-size:clamp(1.05rem,1rem + .35vw,1.25rem)}
+.hero-actions{margin-top:2.45rem}.hero-meta{margin-top:2.7rem;padding-top:1.35rem;border-top:1px solid var(--line);gap:1rem}.hero-meta div{min-width:125px;padding-right:1rem}.hero-meta strong{margin-bottom:.18rem}
+.section-head{max-width:48rem;margin-bottom:clamp(2.3rem,5vw,3.6rem)}.section-head .index{display:inline-flex;align-items:center;gap:.55rem;width:fit-content;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}
+.section-head .index::before{content:'';width:24px;height:2px;background:var(--accent);border-radius:99px}.section-head h2{margin-top:.15rem;font-size:clamp(2.1rem,4vw,3.35rem);letter-spacing:-.045em}.section-head .lede{margin-top:.35rem}
+.about-grid{gap:clamp(3rem,6vw,6rem)}.about-copy{font-size:1.02rem;line-height:1.72}
+.stat-list,.skills-grid,.more-grid,.ach-grid{border:1px solid var(--line);border-radius:var(--radius-m);box-shadow:var(--shadow-sm)}.stat{padding:1.45rem 1.5rem;transition:background .18s ease}.stat:hover{background:#fbfdfd}
+.skills-grid{gap:0;overflow:hidden}.skill-card{position:relative;padding:1.75rem;min-height:165px;transition:transform .2s var(--ease),background .2s ease}.skill-card::before{content:'';position:absolute;left:0;top:0;width:3px;height:0;background:var(--accent);transition:height .25s var(--ease)}
+.skill-card:hover{background:#fbfdfd;transform:translateY(-2px);z-index:1}.skill-card:hover::before{height:100%}.tag{border-color:#d3dfe2;border-radius:999px;padding:.38rem .72rem;background:#f7fafb;transition:color .15s ease,border-color .15s ease,background .15s ease}.tag:hover{color:var(--accent-ink);border-color:var(--accent-tint-strong);background:var(--accent-tint)}
+.project{position:relative;grid-template-columns:minmax(260px,.72fr) minmax(0,1.28fr);gap:clamp(2rem,5vw,4.5rem);padding:clamp(2.2rem,4vw,3.1rem);margin-bottom:1.2rem;border:1px solid var(--line);border-radius:var(--radius-l);background:rgba(255,255,255,.78);box-shadow:var(--shadow-sm);overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s ease}
+.project:first-of-type{padding-top:clamp(2.2rem,4vw,3.1rem);border-top:1px solid var(--line)}.project::before{content:'';position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,var(--accent),transparent);opacity:.7}.project:hover{transform:translateY(-4px);border-color:var(--accent-tint-strong);box-shadow:var(--shadow-md)}
+.project-badge{border:1px solid var(--accent-tint-strong);border-radius:999px;padding:.34rem .72rem;background:var(--accent-tint)}.project h3{font-size:clamp(1.55rem,2.2vw,2.1rem);letter-spacing:-.035em}.project-year{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+.project-links a{display:inline-flex;align-items:center;transition:color .15s ease,border-color .15s ease,transform .15s ease}.project-links a:hover{color:var(--accent);transform:translateX(2px)}
+.case{gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(248,251,251,.72)}.case-row{grid-template-columns:6.8rem 1fr;gap:1.2rem;padding:1rem 1.1rem;border-bottom:1px solid var(--line)}.case-row:last-child{border-bottom:none}.case-row .k{padding-top:.12rem;letter-spacing:.06em;font-size:.68rem}.case-row .v{line-height:1.62}.stack-row{margin-top:0}
+.more-label{margin-top:3.4rem;text-transform:uppercase;letter-spacing:.09em;font-size:.72rem}.more-card{min-height:190px;padding:1.65rem;transition:transform .22s var(--ease),box-shadow .22s var(--ease),background .22s ease}.more-card:hover{background:#fbfdfd;transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+.journey{padding:1.1rem;border:1px solid var(--line);border-radius:var(--radius-l);background:rgba(255,255,255,.7);box-shadow:var(--shadow-sm)}.journey-node{border-color:var(--line-strong);border-radius:999px;padding:.75rem 1.05rem;background:var(--surface);box-shadow:0 2px 8px rgba(16,32,39,.05)}.journey-node:hover{border-color:var(--accent);color:var(--accent-ink)}.journey-arrow{color:var(--accent);font-weight:700}
+.timeline{border-left:2px solid var(--accent-tint-strong);gap:2.8rem}.timeline-item{padding:1.35rem 1.45rem;border:1px solid var(--line);border-radius:var(--radius-m);background:rgba(255,255,255,.78);box-shadow:var(--shadow-sm);transition:transform .22s var(--ease),box-shadow .22s var(--ease)}.timeline-item:hover{transform:translateX(4px);box-shadow:var(--shadow-md)}
+.timeline-item::before{left:calc(-1 * (clamp(1.2rem,3vw,2rem) + 9px));width:13px;height:13px;background:var(--accent);box-shadow:0 0 0 5px var(--bg),0 0 0 6px var(--accent-tint-strong)}
+.ach-grid{overflow:hidden}.ach-card{min-height:145px;padding:1.7rem;transition:background .2s ease,transform .2s var(--ease)}.ach-card:hover{background:#fbfdfd}.ach-icon{width:44px;height:44px;border-radius:12px;background:var(--accent-tint);color:var(--accent-ink)}
+.edu-card{border-color:var(--line);border-radius:var(--radius-l);padding:1.8rem;background:rgba(255,255,255,.8);box-shadow:var(--shadow-sm);transition:transform .22s var(--ease),box-shadow .22s var(--ease)}.edu-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.resume-band{position:relative;overflow:hidden;background:radial-gradient(circle at 88% 50%,rgba(11,122,127,.24),transparent 25rem),linear-gradient(135deg,#0d2026,#122f36)}.resume-band::after{content:'';position:absolute;width:340px;height:340px;right:-130px;top:-170px;border:1px solid rgba(255,255,255,.1);border-radius:50%;box-shadow:0 0 0 55px rgba(255,255,255,.025),0 0 0 110px rgba(255,255,255,.02)}.resume-band .container{position:relative;z-index:1}.resume-band .btn-primary{background:var(--accent);box-shadow:0 8px 24px rgba(0,0,0,.2)}.resume-band .btn-primary:hover{background:#159196}
+.contact-grid{gap:clamp(3rem,6vw,6rem)}.contact-list{gap:.75rem}.contact-row{min-height:70px;border-radius:12px;border-color:var(--line);background:rgba(255,255,255,.78);box-shadow:0 3px 12px rgba(16,32,39,.04);transition:transform .2s var(--ease),border-color .2s ease,box-shadow .2s ease}.contact-row:hover{border-color:var(--accent-tint-strong);transform:translateX(4px);box-shadow:var(--shadow-sm)}.contact-row svg{color:var(--accent)}
+.site-footer{border-top:1px solid var(--line);background:rgba(255,255,255,.38)}.footer-links a{transition:color .15s ease}
+:focus-visible{outline:3px solid rgba(11,122,127,.34);outline-offset:4px}
+@media(max-width:920px){.hero h1{max-width:18ch}.project{padding:1.6rem}}
+@media(max-width:720px){.nav-links{top:72px;padding:1rem 1.25rem 1.35rem;gap:.35rem;background:rgba(244,247,248,.98);box-shadow:0 18px 35px rgba(16,32,39,.1)}.nav-links a{width:100%;padding:.7rem .8rem}.nav-toggle{width:42px;height:42px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.hero{padding-top:3rem}.hero h1{font-size:clamp(2.8rem,12vw,4rem)}.hero-meta{gap:0}.hero-meta div{width:50%;padding:.7rem 1rem .7rem 0}.project{grid-template-columns:1fr;border-radius:16px;margin-bottom:1rem}.case-row{grid-template-columns:1fr;gap:.3rem}.case-row .k{padding-top:0}.journey{padding:.8rem}.timeline-item:hover,.contact-row:hover{transform:none}}
+@media(max-width:460px){.hero-actions .btn{width:100%;justify-content:center}.hero-meta div{width:100%}.section-head h2{font-size:2rem}.project{padding:1.2rem}.case-row{padding:.9rem}}
+@media(prefers-reduced-motion:reduce){.skill-card,.project,.timeline-item,.edu-card,.contact-row,.more-card,.btn,.nav-links a{transform:none!important}}
 
 
+/* Hero visual: idea-to-product pipeline */
+.pipeline{border:1px solid rgba(197,209,213,.9);border-radius:var(--radius-l);padding:1.35rem 1.5rem 1.2rem;background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(248,251,251,.96));box-shadow:var(--shadow-lg)}
+.pipeline-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.pipeline-head .lbl{font-family:var(--font-display);font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.pipeline-head .val{display:inline-flex;align-items:center;gap:.45rem;font-size:.78rem;font-weight:600;color:var(--accent-ink)}
+.live{width:8px;height:8px;border-radius:50%;background:#20A46B;box-shadow:0 0 0 3px rgba(32,164,107,.18)}
 
-  <!-- ============================= ABOUT ============================= -->
-  <section id="about">
-    <div class="container about-grid">
-      <div>
-        <div class="section-head">
-          <span class="index">01 / About</span>
-<h2>Building reliable systems from hardware to firmware</h2>
-        </div>
-        <div class="about-copy">
-           <p><strong>I am a Biomedical Engineering (Hons.) graduate and former Embedded Systems Engineer at Qneuro India, specializing in the exact junction where physical sensors meet low-level firmware.</strong></p>
-  
-  <p>If your project involves sampling high-rate physical sensors (EEG, ECG, accelerometers, or pressure arrays), processing that data in real time, and transmitting it reliably without missing a clock cycle, I can help you build it. I specialize in optimizing systems to fit strict timing budgets and overcoming hardware limitations.</p>
+.stages{list-style:none;margin:1.1rem 0 0;padding:0;position:relative}
+.stages::before{content:'';position:absolute;left:11px;top:22px;bottom:22px;width:2px;background:var(--line-strong)}
+.stage{position:relative;display:flex;gap:1rem;align-items:flex-start;padding:.62rem 0}
+.stage .node{flex:none;width:24px;height:24px;border-radius:50%;background:var(--surface);border:2px solid var(--line-strong);z-index:1;animation:stage-on 10s ease infinite}
+.stage:nth-child(2) .node{animation-delay:1.6s}
+.stage:nth-child(3) .node{animation-delay:3.2s}
+.stage:nth-child(4) .node{animation-delay:4.8s}
+.stage:nth-child(5) .node{animation-delay:6.4s}
+.stage b{display:block;font-family:var(--font-display);font-size:1.02rem;color:var(--ink);line-height:1.3}
+.stage div span{display:block;margin-top:.1rem;font-size:.84rem;color:var(--ink-soft);line-height:1.45}
+@keyframes stage-on{0%{background:var(--surface);border-color:var(--line-strong)}5%,70%{background:var(--accent);border-color:var(--accent)}80%,100%{background:var(--surface);border-color:var(--line-strong)}}
 
-  <!-- Key Offerings / Core Expertise -->
-  <h3 style="color: #0056b3; margin-top: 1.5em; margin-bottom: 0.5em;">What I bring to your project:</h3>
-  <ul style="padding-left: 20px; margin-bottom: 1.5em;">
-    <li style="margin-bottom: 0.5em;"><strong>Firmware Development:</strong> Bare-metal and RTOS Embedded C development for ARM Cortex-M (STM32) and ESP32 platforms.</li>
-    <li style="margin-bottom: 0.5em;"><strong>Biomedical Expertise:</strong> Real-time biopotential acquisition (EEG/ECG), front-end interfacing, and time-critical signal processing (e.g., fitting QRS detectors into a 2 ms sampling budget).</li>
-    <li style="margin-bottom: 0.5em;"><strong>Hardware Interfacing &amp; Protocols:</strong> Deep experience with I²C, SPI, and UART, including solving complex routing, multiplexing, and address conflict issues.</li>
-    <li style="margin-bottom: 0.5em;"><strong>End-to-End System Debugging:</strong> Low-level troubleshooting from the physical analog signal and circuit layout up to the final data packet.</li>
-  </ul>
+.pipeline-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:.9rem;padding-top:1rem;border-top:1px dashed var(--line);font-size:.8rem;color:var(--ink-faint)}
 
-  <!-- Holistic Approach & Closing Call to Action -->
-  <p>I look at embedded systems holistically — ensuring your circuit, firmware, and data pipelines work in perfect harmony.</p>
-  
-  <p style="background-color: #f8f9fa; padding: 15px; border-left: 4px solid #0056b3; font-weight: 500;">
-    Have a challenging embedded or biomedical problem? Send me a message with your project scope, and let’s discuss how to build a robust, deterministic solution for your hardware.
-  </p>
-          <!-- <p>I'm a <strong>Biomedical Engineering (Hons.) graduate</strong> from Bannari Amman Institute of Technology, with hands-on experience building embedded hardware and firmware systems at Qneuro India. I write ARM Cortex-M firmware for real-time EEG acquisition.</p>
-          <p>Most of what I build sits at the same junction: a physical sensor on one side — an accelerometer, an ECG front-end, a pressure array — and a microcontroller on the other that has to sample it, process it correctly, and get the result somewhere useful without falling behind in real time.</p>
-          <p>That constraint is what I enjoy. Whether it's fitting a QRS detector into a 2&nbsp;ms sampling budget on an STM32F401, or getting three identical I²C accelerometers to talk to one ESP32 without address conflicts, the interesting part is almost always the boundary between the hardware's limits and what the signal actually needs.</p>
-          <p>I like understanding a system end to end — from the signal and the circuit to the firmware and the data it produces — and I'm continuing to strengthen my foundations in Embedded C, real-time systems, communication protocols and low-level debugging.</p> -->
-        </div>
-      </div>
-      <div class="stat-list">
-        <div class="stat"><span class="n">STM32 / ESP32</span><span class="l">primary MCU families</span></div>
-        <!-- <div class="stat"><span class="n">₹6L</span><span class="l">MSME Idea Hackathon 5.0 prize</span></div> -->
-        <div class="stat"><span class="n">UART · SPI · I²C · BLE</span><span class="l">protocols used in shipped projects</span></div>
-        <div class="stat"><span class="n">Altium</span><span class="l">PCB design &amp; bring-up</span></div>
-      </div>
-    </div>
-  </section>
+@media(max-width:720px){.pipeline{border-radius:16px;padding:1.15rem}}
+@media(prefers-reduced-motion:reduce){.stage .node{animation:none;background:var(--accent);border-color:var(--accent)}}
 
-  <!-- ============================= SKILLS ============================= -->
-  <section id="skills">
-    <div class="container">
-      <div class="section-head">
-        <span class="index">02 / Technical expertise</span>
-        <h2>What I build with</h2>
-        <p class="lede">Grouped by where each tool actually shows up in the work, not by how commonly it appears in an embedded job listing.</p>
-      </div>
-
-      <div class="skills-grid">
-        <div class="skill-card">
-          <h3>Embedded &amp; firmware</h3>
-          <div class="tag-row">
-            <span class="tag">Embedded C</span>
-            <span class="tag">ARM Cortex-M</span>
-            <span class="tag">STM32</span>
-            <span class="tag">ESP32 / ESP32-S3</span>
-            <span class="tag">FreeRTOS</span>
-            <span class="tag">Bare-metal &amp; HAL drivers</span>
-            <span class="tag">ADC / DMA / Timers</span>
-            <span class="tag">GPIO &amp; interrupts</span>
-            <span class="tag">AVR</span>
-            <span class="tag">PIC</span>
-            <span class="tag">Raspberry Pi</span>
-            <span class="tag">Embedded Linux</span>
-          </div>
-        </div>
-        <div class="skill-card">
-          <h3>Communication protocols</h3>
-          <div class="tag-row">
-            <span class="tag">UART</span>
-            <span class="tag">SPI</span>
-            <span class="tag">I²C</span>
-            <span class="tag">BLE</span>
-            <span class="tag">TCP/IP</span>
-            <!-- <span class="tag">MQTT</span> -->
-            <span class="tag">CAN</span>
-          </div>
-        </div>
-        <div class="skill-card">
-          <h3>Hardware &amp; electronics</h3>
-          <div class="tag-row">
-            <span class="tag">PCB bring-up</span>
-            <span class="tag">Altium Designer</span>
-            <span class="tag">Sensor integration</span>
-            <span class="tag">Oscilloscope</span>
-            <span class="tag">Logic analyzer</span>
-            <span class="tag">JTAG / SWD</span>
-            <span class="tag">Hardware validation</span>
-          </div>
-        </div>
-        <div class="skill-card">
-          <h3>Programming &amp; CS</h3>
-          <div class="tag-row">
-            <span class="tag">C</span>
-            <span class="tag">Python</span>
-            <span class="tag">Data structures</span>
-            <span class="tag">Bit manipulation</span>
-            <span class="tag">Memory-mapped I/O</span>
-          </div>
-        </div>
-        <div class="skill-card">
-          <h3>Signal processing &amp; ML</h3>
-          <div class="tag-row">
-            <span class="tag">Digital filtering (IIR/FIR)</span>
-            <span class="tag">QRS / R-peak detection</span>
-            <span class="tag">TensorFlow / Keras</span>
-            <span class="tag">CNN · LSTM · XGBoost</span>
-          </div>
-        </div>
-        <div class="skill-card">
-          <h3>Tools &amp; platforms</h3>
-          <div class="tag-row">
-            <span class="tag">STM32CubeIDE</span>
-            <span class="tag">STM32CubeMX</span>
-            <span class="tag">Keil</span>
-            <span class="tag">Git</span>
-            <span class="tag">VS Code</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================= PROJECTS ============================= -->
-  <section id="projects">
-    <div class="container">
-      <div class="section-head">
-        <span class="index">03 / Featured projects</span>
-        <h2>Case studies</h2>
-        <p class="lede">Each one starts with a real constraint — a sensor, a protocol limit, a memory budget — and works through it to a running system.</p>
-      </div>
-
-      <!-- Project 1 -->
-      <article class="project">
-        <div class="project-meta">
-          <span class="project-badge">Winner · MSME Idea Hackathon 5.0</span>
-          <h3>Predictive Machine Health &amp; Control Hub</h3>
-          <span class="project-year">2025</span>
-          <p style="color:var(--ink-soft)">A real-time condition-monitoring system for industrial equipment, spanning firmware, cloud and dashboard.</p>
-        </div>
-        <div class="case">
-          <div class="case-row"><span class="k">PROBLEM</span><span class="v">Industrial equipment failures are often caught late because vibration, temperature, pressure and current are monitored separately, if at all.</span></div>
-          <div class="case-row"><span class="k">APPROACH</span><span class="v">Built a real-time multi-sensor acquisition layer across STM32 and ESP32 boards, streaming vibration, temperature, pressure and current readings to the cloud, then surfaced them on a web dashboard for remote, predictive monitoring.</span></div>
-          <div class="case-row"><span class="k">STACK</span><span class="v">
-            <div class="stack-row"><span class="tag">STM32</span><span class="tag">ESP32</span><span class="tag">Sensor acquisition</span><span class="tag">Cloud connectivity</span><span class="tag">Web dashboard</span></div>
-          </span></div>
-          <div class="case-row"><span class="k">RESULT</span><span class="v">Won the MSME Idea Hackathon 5.0, organised by the Government of India, and was awarded ₹6 lakhs.</span></div>
-        </div>
-      </article>
-
-      <!-- Project 2 -->
-      <article class="project">
-        <div class="project-meta">
-          <span class="project-badge">Embedded Systems</span>
-          <h3>Driver Biosignal Console</h3>
-          <span class="project-year">Multi-modal biosignal system</span>
-          <p style="color:var(--ink-soft)">A driver-monitoring rig that fuses ECG, grip pressure, PPG and motion into one live view.</p>
-        </div>
-        <div class="case">
-          <div class="case-row"><span class="k">PROBLEM</span><span class="v">Reading a driver's physiological state needs several biosignal modalities sampled together and shown in a way a person can actually interpret while it's happening.</span></div>
-          <div class="case-row"><span class="k">APPROACH</span><span class="v">Integrated ECG acquisition via an ADS1299 front-end, a 12-channel FSR grip-pressure array on the steering wheel, PPG via a MAX30105, and IMU motion data — all sampled from Arduino Due firmware — then built a browser dashboard with animated waveforms and a heat-mapped steering-wheel view.</span></div>
-          <div class="case-row"><span class="k">STACK</span><span class="v">
-            <div class="stack-row"><span class="tag">Arduino Due</span><span class="tag">ADS1299</span><span class="tag">MAX30105</span><span class="tag">IMU</span><span class="tag">BLE</span><span class="tag">HTML/CSS/JS dashboard</span></div>
-          </span></div>
-          <div class="case-row"><span class="k">RESULT</span><span class="v">A working multi-channel pipeline — firmware through mobile app to dashboard — visualizing ECG, PPG, IMU and grip pressure from a single driver session in real time.</span></div>
-        </div>
-      </article>
-
-      <!-- Project 3 -->
-      <article class="project">
-        <div class="project-meta">
-          <span class="project-badge">STM32F401RE</span>
-          <h3>Real-Time ECG Streaming Pipeline</h3>
-          <span class="project-year">Firmware · signal processing</span>
-          <div class="project-links"><a href="https://github.com/muralig-22/ecg-streaming-pipeline" target="_blank" rel="noopener">View repository</a></div>
-        </div>
-        <div class="case">
-          <div class="case-row"><span class="k">PROBLEM</span><span class="v">Detecting heartbeats reliably on a microcontroller means processing every sample within a fixed 2&nbsp;ms budget, without ever buffering a full recording.</span></div>
-          <div class="case-row"><span class="k">APPROACH</span><span class="v">Sampled ECG at 500&nbsp;Hz on a TIM3-triggered ADC, ran it through a 4th-order IIR band-pass filter (5–20&nbsp;Hz, Direct Form II Transposed), then a Pan-Tompkins-style QRS detector — derivative, squaring, moving-window integration, adaptive threshold. Heart rate is the median of the last 5 RR intervals, gated to a 30–220&nbsp;BPM plausible range, alongside a weighted 0–100 signal-quality score. Results stream out over a compact UART protocol with an XOR checksum.</span></div>
-          <div class="case-row"><span class="k">STACK</span><span class="v">
-            <div class="stack-row"><span class="tag">STM32F401RE</span><span class="tag">C</span><span class="tag">IIR filtering</span><span class="tag">Pan-Tompkins QRS detection</span><span class="tag">UART protocol design</span></div>
-          </span></div>
-          <div class="case-row"><span class="k">RESULT</span><span class="v">Constant per-sample (O(1)) processing with bounded memory, plus a host-side C simulator that validates the same algorithm on a PC — against a Python analysis layer — before it ever touches hardware.</span></div>
-        </div>
-      </article>
-
-      <!-- Project 4 -->
-      <!-- <article class="project"> -->
-        <!-- <div class="project-meta"> -->
-          <!-- <span class="project-badge">Biomedical ML</span> -->
-          <!-- <h3>Cuffless Blood Pressure Estimation</h3> -->
-          <!-- <span class="project-year">PPG + ECG</span> -->
-          <!-- <div class="project-links"><a href="https://github.com/muralig-22/Cuffless-BP-Estimation-Using-PPG-ECG-Signals" target="_blank" rel="noopener">View repository</a></div> -->
-        <!-- </div> -->
-        <!-- <div class="case"> -->
-          <!-- <div class="case-row"><span class="k">PROBLEM</span><span class="v">Cuff-based blood pressure readings are episodic, not continuous — estimating BP directly from PPG and ECG waveforms could close that gap.</span></div> -->
-          <!-- <div class="case-row"><span class="k">APPROACH</span><span class="v">Segmented synchronized PPG/ECG into 5-second, 625-sample windows at 125&nbsp;Hz, and trained a CNN + BiLSTM to learn waveform and temporal structure. Fused those deep features with handcrafted pulse-transit-time and heart-rate features, then refined the final systolic and diastolic estimates with separate XGBoost regressors.</span></div> -->
-          <!-- <div class="case-row"><span class="k">STACK</span><span class="v"> -->
-            <!-- <div class="stack-row"><span class="tag">Python</span><span class="tag">TensorFlow / Keras</span><span class="tag">CNN + BiLSTM</span><span class="tag">XGBoost</span><span class="tag">Signal segmentation</span></div> -->
-          <!-- </span></div> -->
-          <!-- <div class="case-row"><span class="k">RESULT</span><span class="v">Benchmarked five architectures — CNN, LSTM, CNN+LSTM, CNN+BiLSTM and a deeper CNN — against MAE and RMSE to compare how much temporal modelling actually helps.</span></div> -->
-        <!-- </div> -->
-      <!-- </article> -->
-
-      <!-- Project 5 -->
-      <article class="project">
-        <div class="project-meta">
-          <span class="project-badge">2024</span>
-          <h3>Fetal Monitoring System</h3>
-          <span class="project-year">ESP32 · motion sensing</span>
-          <div class="project-links"><a href="https://github.com/muralig-22/Fetal-Monitoring-System" target="_blank" rel="noopener">View repository</a></div>
-        </div>
-        <div class="case">
-          <div class="case-row"><span class="k">PROBLEM</span><span class="v">Reliable fetal-movement detection benefits from sensor redundancy, but identical I²C accelerometers share the same bus address.</span></div>
-          <div class="case-row"><span class="k">APPROACH</span><span class="v">Wired three MPU6050 accelerometers through a TCA9548A I²C multiplexer into one ESP32, computed 3-axis acceleration magnitude per sensor, and classified each reading against normal / stretching / kick thresholds — triggering a buzzer on kick-level events and bridging results over Bluetooth Serial.</span></div>
-          <div class="case-row"><span class="k">STACK</span><span class="v">
-            <div class="stack-row"><span class="tag">ESP32</span><span class="tag">MPU6050 ×3</span><span class="tag">TCA9548A I²C mux</span><span class="tag">Bluetooth Serial</span></div>
-          </span></div>
-          <div class="case-row"><span class="k">RESULT</span><span class="v">A working multi-sensor motion-classification prototype built around redundant, address-safe I²C sensing.</span></div>
-        </div>
-      </article>
-
-      <!-- Project 6 -->
-      <article class="project">
-        <div class="project-meta">
-          <span class="project-badge">Finalist · BITHack 23</span>
-          <h3>ESP32-CAM Home Automation</h3>
-          <span class="project-year">IoT · cloud sync</span>
-          <div class="project-links"><a href="https://github.com/muralig-22/Home-Automation-System-Using-IoT-with-ESP32-CAM" target="_blank" rel="noopener">View repository</a></div>
-        </div>
-        <div class="case">
-          <div class="case-row"><span class="k">PROBLEM</span><span class="v">ESP32-CAM leaves very little spare GPIO once the camera interface is wired up — not enough to also drive relays, a keypad and a display directly.</span></div>
-          <div class="case-row"><span class="k">APPROACH</span><span class="v">Offloaded relay control to a PCF8575 I²C I/O expander, synced through a Firebase Realtime Database stream callback into the main loop, added a PSRAM-backed camera HTTP server for live video, and a 4×4 keypad with an I²C LCD for local password-based access control.</span></div>
-          <div class="case-row"><span class="k">STACK</span><span class="v">
-            <div class="stack-row"><span class="tag">ESP32-CAM</span><span class="tag">Firebase RTDB</span><span class="tag">PCF8575</span><span class="tag">I²C</span><span class="tag">Camera / HTTP server</span></div>
-          </span></div>
-          <div class="case-row"><span class="k">RESULT</span><span class="v">Finalist, BITHack 23 (Hardware edition) — six-relay remote control, live camera feed and local keypad lock running on one board.</span></div>
-        </div>
-      </article>
-
-      <!-- Also built -->
-      <div class="more-label">Also built</div>
-      <div class="more-grid">
-        <div class="more-card">
-          <h4>STM32 Sensor Compression + UART Pipeline</h4>
-          <p>Delta-encodes simulated 24-bit and 16-bit sensor signals down to 8 bits, batches 10 samples per packet, and streams them over USART2 on an STM32F446RE.</p>
-          <a href="https://github.com/muralig-22/stm32-sensor-compression-uart-pipeline" target="_blank" rel="noopener">View repository →</a>
-        </div>
-        <div class="more-card">
-          <h4>Fragrance Atomizer</h4>
-          <p>An ESP32-C3, BLE-controlled 5-channel ultrasonic mist device built on perfboard with IP5306 power management — including a boost-converter pull-up fix and transistor saturation analysis.</p>
-          <span></span>
-        </div>
-        <div class="more-card">
-          <h4>ESP32-S3 Voice Assistant</h4>
-          <p>Wake-word and push-to-talk voice pipeline on an ESP32-S3-EYE — INMP441 mic, MAX98357A amp — streaming audio to a Python/Whisper server.</p>
-          <span></span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================= JOURNEY ============================= -->
-  <section id="journey">
-    <div class="container">
-      <div class="section-head">
-        <span class="index">04 / How it connects</span>
-        <h2>Sensors to signal, signal to system</h2>
-      </div>
-      <div class="journey">
-        <div class="journey-node">Sensors &amp; electronics</div>
-        <span class="journey-arrow">→</span>
-        <div class="journey-node">Firmware &amp; RTOS</div>
-        <span class="journey-arrow">→</span>
-        <div class="journey-node">Protocols &amp; telemetry</div>
-        <span class="journey-arrow">→</span>
-        <div class="journey-node">IoT &amp; cloud</div>
-        <span class="journey-arrow">→</span>
-        <div class="journey-node">Biomedical signal &amp; ML</div>
-      </div>
-      <p class="journey-note">None of these are learned in isolation. A biosignal project needs the electronics to acquire a clean waveform, the firmware to sample it on time, a protocol to get it off the board, and — increasingly — a model on the other end that can make sense of it.</p>
-    </div>
-  </section>
-
-  <!-- ============================= EXPERIENCE ============================= -->
-  <section id="experience">
-    <div class="container">
-      <div class="section-head">
-        <span class="index">05 / Experience</span>
-        <h2>Work</h2>
-      </div>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-head">
-            <div>
-              <h3>Embedded Engineer . Internship</h3>
-              <div class="timeline-org">Qneuro India Pvt. Ltd. · Chennai</div>
-            </div>
-            <div class="timeline-date">Jul 2025 — Nov 2026</div>
-          </div>
-          <ul>
-            <li>Developed and debugged Embedded C firmware on ARM Cortex-M microcontrollers for real-time EEG acquisition and biomedical data processing.</li>
-            <li>Worked on EEG data acquisition and peripheral integration using ADC, SPI, I²C, UART, DMA, GPIO, timers and interrupts.</li>
-            <li>Implemented BLE communication for wireless transfer of acquired physiological sensor data.</li>
-            <li>Built an Automatic Gain Control (AGC) algorithm for dynamic IR/Red LED calibration based on skin tone, working on signal acquisition and sensor calibration.</li>
-            <li>Integrated Linux-based Raspberry Pi systems for TCP/IP communication and camera streaming, and carried out PCB bring-up and circuit debugging.</li>
-            <li>Ran firmware testing, calibration and system verification using oscilloscopes, logic analyzers and JTAG/SWD tools alongside hardware and software teams.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================= ACHIEVEMENTS ============================= -->
-  <section id="achievements">
-    <div class="container">
-      <div class="section-head">
-        <span class="index">06 / Achievements</span>
-        <h2>Recognition</h2>
-      </div>
-      <div class="ach-grid">
-        <div class="ach-card">
-          <div class="ach-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 01-10 0V4z"/><path d="M5 6H3a2 2 0 002 2M19 6h2a2 2 0 01-2 2"/></svg>
-          </div>
-          <div>
-            <h3>Winner — MSME Idea Hackathon 5.0</h3>
-            <div class="org">Government of India · 2026</div>
-            <p>Recognised and awarded ₹6 lakhs for "Predictive Machine Health and Control Hub."</p>
-          </div>
-        </div>
-        <div class="ach-card">
-          <div class="ach-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15l-5.5 3 1-6.2L3 7.5l6.3-.9L12 1l2.7 5.6 6.3.9-4.5 4.3 1 6.2z"/></svg>
-          </div>
-          <div>
-            <h3>Finalist — BITHack 23</h3>
-            <div class="org">Hardware edition · 2023</div>
-            <p>Reached the finals with the ESP32-CAM Home Automation System.</p>
-          </div>
-        </div>
-      </div>
-      <div class="cert-row">
-        <span class="cert-pill"><strong>Radio Frequency Applications</strong> — Microchip Technology Inc.</span>
-        <span class="cert-pill"><strong>PCB Design — Altium Designer</strong> — Altium®</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================= EDUCATION ============================= -->
-  <section id="education">
-    <div class="container">
-      <div class="section-head">
-        <span class="index">07 / Education</span>
-        <h2>Education</h2>
-      </div>
-      <div class="edu-grid">
-        <div class="edu-card">
-          <div class="degree">B.E., Biomedical Engineering (Hons.)</div>
-          <div class="school">Bannari Amman Institute of Technology</div>
-          <div class="when">2022 — 2026</div>
-          <div class="score">CGPA 8.2</div>
-          <div class="areas">Biomedical instrumentation · Digital electronics · Microcontrollers · Signals and systems · Sensor interfacing · Embedded systems</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================= RESUME CTA ============================= -->
-  <section class="resume-band">
-    <div class="container">
-      <div>
-        <h2>Want the full picture?</h2>
-        <p>Every role, project and skill in one page.</p>
-      </div>
-      <div class="actions">
-        <a href="assets/resume/Murali_G_Resume.pdf" target="_blank" rel="noopener" class="btn btn-secondary">View resume</a>
-        <a href="assets/resume/Murali_G_Resume.pdf" class="btn btn-primary" download>Download resume</a>
-      </div>
-    </div>
-  </section>
-<div class="hero-visual">
-  <div class="pipeline">
-    <div class="pipeline-head">
-      <span class="lbl">Idea to product</span>
-      <span class="val"><i class="live"></i> Open for discussions </span>
-    </div>
-
-    <ol class="stages">
-      <li class="stage">
-        <span class="node"></span>
-        <div><b>Your idea</b><span>Concept, constraints and budget, scoped together</span></div>
-      </li>
-      <li class="stage">
-        <span class="node"></span>
-        <div><b>Hardware</b><span>Sensor selection, schematic and PCB in Altium</span></div>
-      </li>
-      <li class="stage">
-        <span class="node"></span>
-        <div><b>Firmware</b><span>Embedded C on STM32 / ESP32, tested on the bench</span></div>
-      </li>
-      <li class="stage">
-        <span class="node"></span>
-        <div><b>Connectivity</b><span>BLE, Wi-Fi, cloud sync and a web dashboard</span></div>
-      </li>
-      <li class="stage">
-        <span class="node"></span>
-        <div><b>Working product</b><span>A prototype you can demo, hand over and build on</span></div>
-      </li>
-    </ol>
-
-    <div class="pipeline-foot">
-      <span>Based in Chennai</span>
-      <a href="#contact" class="btn btn-primary btn-small">Lets's start a project</a>
-    </div>
-  </div>
-</div>
-  </section>
-  <!-- ============================= CONTACT ============================= -->
-  <section id="contact">
-    <div class="container contact-grid">
-      <div class="contact-copy">
-        <h2>Embedded Systems & Firmware Engineer | Biomedical & Signal Processing Specialist</h2>
-        <p>Got a complex embedded or biomedical challenge? I specialize in bridging the gap between hardware, firmware, and advanced signal processing. Whether you need robust firmware development or custom biomedical solutions, let's connect to bring your project to life. Drop me a message with your project details, and I will get back to you promptly.</p>
-      </div>
-      <div class="contact-list">
-        <a class="contact-row" href="mailto:muraliganesan22@gmail.com">
-          <div><div class="label">Email</div><div class="value">muraliganesan22@gmail.com</div></div>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M4 4l8 8 8-8"/></svg>
-        </a>
-        <a class="contact-row" href="https://www.linkedin.com/in/murali-g-g22" target="_blank" rel="noopener">
-          <div><div class="label">LinkedIn</div><div class="value">linkedin.com/in/murali-g-g22</div></div>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17V10M7 7v.01M12 17v-4a2 2 0 014 0v4M12 13v4M17 13v4"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
-        </a>
-        <a class="contact-row" href="https://github.com/muralig-22" target="_blank" rel="noopener">
-          <div><div class="label">GitHub</div><div class="value">github.com/muralig-22</div></div>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-        </a>
-        <a class="contact-row" href="tel:+917010662550">
-          <div><div class="label">Phone</div><div class="value">+91 7010662550</div></div>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.7a2 2 0 01-.4 2.1L8.1 9.7a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.4c.9.3 1.8.5 2.7.6a2 2 0 011.7 2z"/></svg>
-        </a>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-brand">
-      <span class="name">Murali G</span>
-      <span class="role">Embedded systems engineer</span>
-    </div>
-    <ul class="footer-links">
-      <li><a href="https://github.com/muralig-22" target="_blank" rel="noopener">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/murali-g-g22" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="mailto:muraliganesan22@gmail.com">Email</a></li>
-    </ul>
-    <span class="footer-copy">© 2026 Murali G</span>
-  </div>
-</footer>
-
-<script src="script.js"></script>
-</body>
-</html>
+/* Alignment pass: layout and spacing only, same theme */
+section[id]{scroll-margin-top:72px}
+.hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2.5rem,5vw,4.5rem)}
+.hero h1{font-size:clamp(2.7rem,4.6vw,4.3rem);line-height:1.04;letter-spacing:-.04em}
+.hero-meta{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:1.25rem}
+.hero-meta div{min-width:0;padding:0}
+.about-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}
+.stat-list{grid-template-columns:1fr;position:sticky;top:104px}
+.stat .n{font-size:var(--step-1)}
+.stat .l{display:block}
+.offer-title{font-size:var(--step-1);color:var(--accent-ink);margin:1.6rem 0 .7rem}
+.offer-list{margin:0 0 1.4rem;padding-left:1.15rem;display:grid;gap:.55rem}
+.offer-list li::marker{color:var(--accent)}
+.about-copy .callout{margin-top:1.4rem;padding:1rem 1.2rem;border-left:3px solid var(--accent);background:var(--surface);color:var(--ink);font-weight:500}
+.skills-grid{gap:1px}
+.project{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);align-items:start}
+.project-summary{color:var(--ink-soft)}
+.more-label{margin:3rem 0 1rem}
+.more-grid{margin-top:0;overflow:hidden}
+.journey{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr auto 1fr;align-items:stretch}
+.journey-node{display:flex;align-items:center;justify-content:center;border-radius:12px}
+.journey-arrow{align-self:center}
+.timeline-head{align-items:baseline}
+.cert-pill{border-radius:12px}
+.edu-grid{grid-template-columns:1fr}
+.edu-card .areas{margin-top:.8rem;color:var(--ink-soft);font-size:.9rem}
+.contact-row{gap:1rem}
+.contact-row>div{min-width:0}
+.contact-row .value{overflow-wrap:anywhere}
+.contact-row svg{flex:none}
+.pipeline-foot{flex-wrap:wrap}
+@media(max-width:920px){
+  .hero-grid,.about-grid,.project{grid-template-columns:minmax(0,1fr)}
+  .hero-visual{order:0}
+  .stat-list{position:static}
+  .journey{display:flex;flex-direction:column;align-items:stretch}
+  .journey-arrow{align-self:center;transform:rotate(90deg);padding:.2rem 0}
+}
+@media(max-width:720px){.hero h1{font-size:clamp(2.4rem,10vw,3.4rem)}}
+@media(max-width:520px){.hero-meta{grid-template-columns:1fr}.hero-meta div{width:auto}}
