@@ -973,3 +973,44 @@ section:nth-of-type(even){background:rgba(255,255,255,.34)}
 
 @media(max-width:720px){.pipeline{border-radius:16px;padding:1.15rem}}
 @media(prefers-reduced-motion:reduce){.stage .node{animation:none;background:var(--accent);border-color:var(--accent)}}
+
+/* Alignment pass: layout and spacing only, same theme */
+section[id]{scroll-margin-top:72px}
+.hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2.5rem,5vw,4.5rem)}
+.hero h1{font-size:clamp(2.7rem,4.6vw,4.3rem);line-height:1.04;letter-spacing:-.04em}
+.hero-meta{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:1.25rem}
+.hero-meta div{min-width:0;padding:0}
+.about-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}
+.stat-list{grid-template-columns:1fr;position:sticky;top:104px}
+.stat .n{font-size:var(--step-1)}
+.stat .l{display:block}
+.offer-title{font-size:var(--step-1);color:var(--accent-ink);margin:1.6rem 0 .7rem}
+.offer-list{margin:0 0 1.4rem;padding-left:1.15rem;display:grid;gap:.55rem}
+.offer-list li::marker{color:var(--accent)}
+.about-copy .callout{margin-top:1.4rem;padding:1rem 1.2rem;border-left:3px solid var(--accent);background:var(--surface);color:var(--ink);font-weight:500}
+.skills-grid{gap:1px}
+.project{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);align-items:start}
+.project-summary{color:var(--ink-soft)}
+.more-label{margin:3rem 0 1rem}
+.more-grid{margin-top:0;overflow:hidden}
+.journey{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr auto 1fr;align-items:stretch}
+.journey-node{display:flex;align-items:center;justify-content:center;border-radius:12px}
+.journey-arrow{align-self:center}
+.timeline-head{align-items:baseline}
+.cert-pill{border-radius:12px}
+.edu-grid{grid-template-columns:1fr}
+.edu-card .areas{margin-top:.8rem;color:var(--ink-soft);font-size:.9rem}
+.contact-row{gap:1rem}
+.contact-row>div{min-width:0}
+.contact-row .value{overflow-wrap:anywhere}
+.contact-row svg{flex:none}
+.pipeline-foot{flex-wrap:wrap}
+@media(max-width:920px){
+  .hero-grid,.about-grid,.project{grid-template-columns:minmax(0,1fr)}
+  .hero-visual{order:0}
+  .stat-list{position:static}
+  .journey{display:flex;flex-direction:column;align-items:stretch}
+  .journey-arrow{align-self:center;transform:rotate(90deg);padding:.2rem 0}
+}
+@media(max-width:720px){.hero h1{font-size:clamp(2.4rem,10vw,3.4rem)}}
+@media(max-width:520px){.hero-meta{grid-template-columns:1fr}.hero-meta div{width:auto}}
