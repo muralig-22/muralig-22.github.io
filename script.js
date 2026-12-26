@@ -100,3 +100,55 @@
   if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(c);
   requestAnimationFrame(loop);
 })();
+
+/* Theme switch */
+(function () {
+  var b = document.getElementById("themeBtn"), root = document.documentElement;
+  if (!b) return;
+  b.addEventListener("click", function () {
+    var next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    window.dispatchEvent(new Event("themechange"));
+  });
+})();
+
+/* Faint drifting signal traces, each with a slow travelling pulse */
+(function () {
+  var c = document.getElementById("bg");
+  if (!c) return;
+  var g = c.getContext("2d"), w, h, last = 0;
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size() {
+    var r = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    c.width = w * r; c.height = h * r;
+    g.setTransform(r, 0, 0, r, 0, 0);
+    draw(last);
+  }
+  function y(x, i, t) {
+    return h * (.2 + i * .3) + Math.sin(x / 190 + t * .25 + i * 2) * 22 + Math.sin(x / 67 - t * .18 + i) * 7;
+  }
+  function draw(now) {
+    var t = now / 1000, rgb = document.documentElement.dataset.theme === "dark" ? "111,224,216" : "11,122,127";
+    g.clearRect(0, 0, w, h);
+    g.lineWidth = 1;
+    for (var i = 0; i < 3; i++) {
+      g.strokeStyle = "rgba(" + rgb + ",.09)";
+      g.beginPath();
+      for (var x = 0; x <= w + 8; x += 8) g.lineTo(x, y(x, i, t));
+      g.stroke();
+      var px = (t * (18 + i * 6) + i * 400) % (w + 100) - 50;
+      g.fillStyle = "rgba(" + rgb + ",.3)";
+      g.beginPath(); g.arc(px, y(px, i, t), 2.5, 0, 7); g.fill();
+    }
+  }
+  function loop(now) {
+    if (now - last > 33) { last = now; draw(now); }
+    requestAnimationFrame(loop);
+  }
+  window.addEventListener("resize", size);
+  window.addEventListener("themechange", function () { draw(last); });
+  size();
+  if (!still) requestAnimationFrame(loop);
+})();
