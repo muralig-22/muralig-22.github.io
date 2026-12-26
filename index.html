@@ -17,7 +17,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="styles.css">
 
@@ -86,42 +86,15 @@
         </div>
       </div>
 
-      <div class="hero-visual">
-  <div class="pipeline">
-    <div class="pipeline-head">
-      <span class="lbl">Idea to product</span>
-      <span class="val"><i class="live"></i> Open for discussions </span>
-    </div>
-
-    <ol class="stages">
-      <li class="stage">
-        <span class="node"></span>
-        <div><b>Your idea</b><span>Concept, constraints and budget, scoped together</span></div>
-      </li>
-      <li class="stage">
-        <span class="node"></span>
-        <div><b>Hardware</b><span>Sensor selection, schematic and PCB in Altium</span></div>
-      </li>
-      <li class="stage">
-        <span class="node"></span>
-        <div><b>Firmware</b><span>Embedded C on STM32 / ESP32, tested on the bench</span></div>
-      </li>
-      <li class="stage">
-        <span class="node"></span>
-        <div><b>Connectivity</b><span>BLE, Wi-Fi, cloud sync and a web dashboard</span></div>
-      </li>
-      <li class="stage">
-        <span class="node"></span>
-        <div><b>Working product</b><span>A prototype you can demo, hand over and build on</span></div>
-      </li>
-    </ol>
-
-    <div class="pipeline-foot">
-      <span>Based in Chennai</span>
-      <a href="#contact" class="btn btn-primary btn-small">Let’s start a project</a>
-    </div>
-  </div>
-</div>
+      <figure class="scope">
+        <canvas id="scope" role="img" aria-label="Simulated oscilloscope trace"></canvas>
+        <div class="scope-keys" role="group" aria-label="Choose a signal">
+          <button type="button" data-wave="ecg" aria-pressed="true">ECG</button>
+          <button type="button" data-wave="ppg" aria-pressed="false">PPG</button>
+          <button type="button" data-wave="vib" aria-pressed="false">Vibration</button>
+        </div>
+        <figcaption>Simulated signals. Try the buttons.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -130,16 +103,15 @@
     <div class="container about-grid">
       <div>
         <div class="section-head">
-          <span class="index">01 / About</span>
 <h2>Building reliable systems from hardware to firmware</h2>
         </div>
         <div class="about-copy">
            <p><strong>I am a Biomedical Engineering (Hons.) graduate and former Embedded Hardware Intern at Qneuro India, specializing in the exact junction where physical sensors meet low-level firmware.</strong></p>
   
-  <p>If your project involves sampling high-rate physical sensors (EEG, ECG, accelerometers, or pressure arrays), processing that data in real time, and transmitting it reliably without missing a clock cycle, I can help you build it. I specialize in optimizing systems to fit strict timing budgets and overcoming hardware limitations.</p>
+  <p>When a product involves sampling high-rate physical sensors (EEG, ECG, accelerometers, or pressure arrays), processing that data in real time, and transmitting it reliably without missing a clock cycle, that is the work I want to do. I specialize in optimizing systems to fit strict timing budgets and overcoming hardware limitations.</p>
 
   <!-- Key Offerings / Core Expertise -->
-  <h3 class="offer-title">What I bring to your project:</h3>
+  <h3 class="offer-title">What I bring to a team:</h3>
   <ul class="offer-list">
     <li><strong>Firmware Development:</strong> Bare-metal and RTOS Embedded C development for ARM Cortex-M (STM32) and ESP32 platforms.</li>
     <li><strong>Biomedical Expertise:</strong> Real-time biopotential acquisition (EEG/ECG), front-end interfacing, and time-critical signal processing (e.g., fitting QRS detectors into a 2 ms sampling budget).</li>
@@ -148,11 +120,9 @@
   </ul>
 
   <!-- Holistic Approach & Closing Call to Action -->
-  <p>I look at embedded systems holistically — ensuring your circuit, firmware, and data pipelines work in perfect harmony.</p>
+  <p>I look at embedded systems holistically — making sure the circuit, firmware, and data pipelines work in perfect harmony.</p>
   
-  <p class="callout">
-    Have a challenging embedded or biomedical problem? Send me a message with your project scope, and let’s discuss how to build a robust, deterministic solution for your hardware.
-  </p>
+  <p class="callout">I’m looking for a full-time firmware or embedded systems role in healthcare or IoT.</p>
         </div>
       </div>
       <div class="stat-list">
@@ -168,7 +138,6 @@
   <section id="skills">
     <div class="container">
       <div class="section-head">
-        <span class="index">02 / Technical expertise</span>
         <h2>What I build with</h2>
         <p class="lede">Grouped by where each tool actually shows up in the work, not by how commonly it appears in an embedded job listing.</p>
       </div>
@@ -252,7 +221,6 @@
   <section id="projects">
     <div class="container">
       <div class="section-head">
-        <span class="index">03 / Featured projects</span>
         <h2>Case studies</h2>
         <p class="lede">Each one starts with a real constraint — a sensor, a protocol limit, a memory budget — and works through it to a running system.</p>
       </div>
@@ -391,7 +359,6 @@
   <section id="journey">
     <div class="container">
       <div class="section-head">
-        <span class="index">04 / How it connects</span>
         <h2>Sensors to signal, signal to system</h2>
       </div>
       <div class="journey">
@@ -413,7 +380,6 @@
   <section id="experience">
     <div class="container">
       <div class="section-head">
-        <span class="index">05 / Experience</span>
         <h2>Work</h2>
       </div>
       <div class="timeline">
@@ -442,7 +408,6 @@
   <section id="achievements">
     <div class="container">
       <div class="section-head">
-        <span class="index">06 / Achievements</span>
         <h2>Recognition</h2>
       </div>
       <div class="ach-grid">
@@ -478,7 +443,6 @@
   <section id="education">
     <div class="container">
       <div class="section-head">
-        <span class="index">07 / Education</span>
         <h2>Academic background</h2>
       </div>
       <div class="edu-grid">
@@ -506,12 +470,57 @@
       </div>
     </div>
   </section>
-<!-- ============================= CONTACT ============================= -->
+<section id="process">
+    <div class="container process-grid">
+      <div class="section-head">
+        <h2>How I take a problem to a prototype</h2>
+        <p class="lede">The same path I follow on internship work and my own builds.</p>
+      </div>
+      <div class="process-card">
+  <div class="pipeline">
+    <div class="pipeline-head">
+      <span class="lbl">Problem to prototype</span>
+      <span class="val">How I work</span>
+    </div>
+
+    <ol class="stages">
+      <li class="stage">
+        <span class="node"></span>
+        <div><b>The problem</b><span>Requirements and constraints, understood first</span></div>
+      </li>
+      <li class="stage">
+        <span class="node"></span>
+        <div><b>Hardware</b><span>Sensor selection, schematic and PCB in Altium</span></div>
+      </li>
+      <li class="stage">
+        <span class="node"></span>
+        <div><b>Firmware</b><span>Embedded C on STM32 / ESP32, tested on the bench</span></div>
+      </li>
+      <li class="stage">
+        <span class="node"></span>
+        <div><b>Connectivity</b><span>BLE, Wi-Fi, cloud sync and a web dashboard</span></div>
+      </li>
+      <li class="stage">
+        <span class="node"></span>
+        <div><b>Working product</b><span>A tested, documented prototype the team can build on</span></div>
+      </li>
+    </ol>
+
+    <div class="pipeline-foot">
+      <span>Based in Chennai</span>
+      <a href="#contact" class="btn btn-primary btn-small">Get in touch</a>
+    </div>
+  </div>
+</div>
+    </div>
+  </section>
+
+  <!-- ============================= CONTACT ============================= -->
   <section id="contact">
     <div class="container contact-grid">
       <div class="contact-copy">
-        <h2>Let’s build your next embedded system</h2>
-        <p>Got a complex embedded or biomedical challenge? I specialize in bridging the gap between hardware, firmware, and advanced signal processing. Whether you need robust firmware development or custom biomedical solutions, let's connect to bring your project to life. Drop me a message with your project details, and I will get back to you promptly.</p>
+        <h2>Hiring for firmware or embedded roles?</h2>
+        <p>I’d like to hear about it. Email or LinkedIn is the quickest way to reach me.</p>
       </div>
       <div class="contact-list">
         <a class="contact-row" href="mailto:muraliganesan22@gmail.com">
